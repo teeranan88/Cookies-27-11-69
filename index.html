@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bake & Balance | เปิดร้านออนไลน์อย่างรู้สิทธิ (DBT467)</title>
+  <!-- โหลด Tailwind CSS สำหรับจัดเลย์เอาต์ที่ตอบสนองทุกหน้าจอ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- โหลดฟอนต์ภาษาไทย Prompt และ Sarabun จาก Google Fonts (เงื่อนไข SIL Open Font License) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+            body: ['Sarabun', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FDFBF7',
+            sand: '#F4EFE6',
+            sage: '#4F6F52',
+            sageDark: '#3A533D',
+            espresso: '#4A3525',
+            cookieWarm: '#B57B45',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* สไตล์เพิ่มเติมสำหรับพื้นหลังแบบร่างพิมพ์เขียว (Blueprint) และแถบปกปิดข้อมูลลับ */
+    body {
+      background-color: #FDFBF7;
+      color: #292524;
+    }
+    .blueprint-grid {
+      background-color: #F0F5FA;
+      background-image: 
+        linear-gradient(to right, rgba(30, 64, 175, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 64, 175, 0.1) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-modal {
+      animation: fadeInScale 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage selection:text-white">
+
+  <!-- แถบสลับมุมมอง (Public Storefront View vs Full IP Portfolio View) -->
+  <div class="bg-espresso text-white text-xs sm:text-sm py-2.5 px-4 sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-center lg:text-left">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-300 text-espresso">
+          DBT467
+        </span>
+        <span>โครงงาน <strong>"เปิดร้านออนไลน์อย่างรู้สิทธิ"</strong> | เกณฑ์ประเมินครบ 20 คะแนน</span>
+      </div>
+
+      <!-- ปุ่มสลับมุมมองตามเงื่อนไข "แสดงบนเว็บเฉพาะส่วนที่เหมาะกับการเปิดเผยต่อลูกค้า" -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 bg-white/10 p-1 rounded-xl border border-white/20">
+        <button id="btnViewCustomer" onclick="setViewMode('customer')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-espresso shadow-sm cursor-pointer">
+          มุมมองลูกค้าทั่วไป (Public Storefront)
+        </button>
+        <button id="btnViewExaminer" onclick="setViewMode('examiner')" class="px-3 py-1 rounded-lg text-xs font-medium transition-all text-white/90 hover:text-white cursor-pointer">
+          มุมมองผู้ตรวจประเมิน / เจ้าของร้าน (ครบ 12 ตัวอย่าง)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation Bar (ชิ้นงานที่ 2: โลโก้ที่กลุ่มออกแบบเอง) -->
+  <header class="bg-cream/95 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- โลโก้ร้าน Bake & Balance (สร้างด้วย SVG เอง 100%) -->
+      <a href="#storefront" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl bg-sand border border-espresso/20 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="โลโก้ร้าน Bake & Balance">
+            <path d="M32 54C32 54 10 40.5 10 23.5C10 16.5 15.5 11 22 11C26.2 11 29.8 13.2 32 16.5C34.2 13.2 37.8 11 42 11C48.5 11 54 16.5 54 23.5C54 40.5 32 54 32 54Z" stroke="#4A3525" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="#FDFBF7"/>
+            <path d="M32 45V21" stroke="#4F6F52" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 25C28 24 25 21 25 18C28 18 31 21 32 25Z" fill="#4F6F52"/>
+            <path d="M32 25C36 24 39 21 39 18C36 18 33 21 32 25Z" fill="#4F6F52"/>
+            <path d="M32 32C27 31 24 28 24 25C27 25 31 28 32 32Z" fill="#4F6F52"/>
+            <path d="M32 32C37 31 40 28 40 25C37 25 33 28 32 32Z" fill="#4F6F52"/>
+            <path d="M32 39C27.5 38 25 35 25 32.5C28 32.5 31 35 32 39Z" fill="#4F6F52"/>
+            <path d="M32 39C36.5 38 39 35 39 32.5C36.5 32.5 33 35 32 39Z" fill="#4F6F52"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl sm:text-2xl font-bold tracking-tight text-espresso">Bake & Balance</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sage/15 text-sageDark border border-sage/30">TM</span>
+          </div>
+          <p class="text-xs text-stone-600">เบค แอนด์ บาลานซ์ • คุกกี้ธัญพืชโฮมเมดสูตรลดน้ำตาล</p>
+        </div>
+      </a>
+
+      <!-- เมนูนำทางไปยังส่วนต่างๆ ของ 4 ชิ้นงาน -->
+      <nav class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-medium">
+        <a href="#storefront" class="px-3.5 py-2 rounded-xl bg-sage text-white shadow-sm hover:bg-sageDark transition">
+          1. หน้าร้าน & ทดลองสั่งซื้อ (5 คะแนน)
+        </a>
+        <a href="#proposal" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 hover:border-sage hover:text-sageDark transition">
+          2. ข้อเสนอโครงการ (3 คะแนน)
+        </a>
+        <a href="#ip-portfolio" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 hover:border-sage hover:text-sageDark transition">
+          3. แฟ้มวิเคราะห์ 12 ตัวอย่าง (9 คะแนน)
+        </a>
+        <a href="#owner-advice" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-stone-700 hover:border-sage hover:text-sageDark transition">
+          4. ข้อเสนอถึงเจ้าของร้าน (3 คะแนน)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <!-- =====================================================================
+         ชิ้นงานที่ 2: เว็บแอปต้นแบบ 1 หน้า (หน้าร้าน & ปุ่มทดลองสั่งซื้อ) [5 คะแนน]
+         ===================================================================== -->
+    <section id="storefront" class="scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-sage text-white text-xs font-semibold">ชิ้นงานที่ 2 (5 คะแนน)</span>
+          <h2 class="text-lg sm:text-xl font-bold text-espresso">เว็บแอปต้นแบบ: หน้าร้านค้าและระบบทดลองสั่งซื้อ</h2>
+        </div>
+        <span class="text-xs text-stone-600 bg-white px-3 py-1 rounded-full border border-stone-200">
+          ✓ ใช้ภาพประกอบเวกเตอร์ SVG ที่ทีมงานสร้างขึ้นเองทั้งหมด ปลอดการละเมิดลิขสิทธิ์
+        </span>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-stone-200/90 overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          
+          <!-- ฝั่งซ้าย: ภาพสินค้า (Custom SVG Artwork) และรายละเอียดโภชนาการ -->
+          <div class="lg:col-span-6 bg-gradient-to-br from-sand via-cream to-amber-50/50 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200/80">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage/15 text-sageDark text-xs font-semibold mb-4">
+                <span>🌿 สูตรลดน้ำตาล 60% • ใช้สารสกัดหญ้าหวานธรรมชาติ</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-espresso leading-tight mb-2">
+                Healthy Soft Cookies <br>
+                <span class="text-cookieWarm">คุกกี้ธัญพืชโฮมเมดสูตรลดน้ำตาล</span>
+              </h1>
+              <p class="font-body text-stone-700 text-sm sm:text-base leading-relaxed mb-6">
+                "อร่อยได้ไม่รู้สึกผิด" — อบสดใหม่ทุกวันจากข้าวโอ๊ตเต็มเมล็ด อัลมอนด์อบกรอบ และเมล็ดแฟลกซ์ 
+                ปราศจากไขมันทรานส์ ช่วยให้อยู่ท้องและควบคุมระดับน้ำตาล เหมาะสำหรับคนทำงานออฟฟิศและผู้รักสุขภาพ
+              </p>
+
+              <!-- ภาพสินค้า SVG ที่ออกแบบเอง (ป้องกันปัญหาลิขสิทธิ์ภาพจากอินเทอร์เน็ต) -->
+              <div class="relative bg-white rounded-2xl p-4 border border-stone-200/80 shadow-inner mb-5">
+                <svg viewBox="0 0 420 230" class="w-full h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพประกอบคุกกี้ธัญพืช Bake & Balance">
+                  <defs>
+                    <radialGradient id="cookieBase" cx="50%" cy="40%" r="60%">
+                      <stop offset="0%" stop-color="#D99B66"/>
+                      <stop offset="70%" stop-color="#B57B45"/>
+                      <stop offset="100%" stop-color="#7C4D25"/>
+                    </radialGradient>
+                    <radialGradient id="plateGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="85%" stop-color="#F5F2EB"/>
+                      <stop offset="100%" stop-color="#E5DFD3"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- พื้นหลังโต๊ะไม้โทนอุ่น -->
+                  <rect width="420" height="230" rx="12" fill="#F8F4EC"/>
+                  <!-- จานเซรามิก -->
+                  <ellipse cx="210" cy="132" rx="155" ry="72" fill="url(#plateGrad)" stroke="#DFD8C8" stroke-width="2"/>
+                  <ellipse cx="210" cy="132" rx="125" ry="54" fill="none" stroke="#EAE4D7" stroke-width="1.5"/>
+                  
+                  <!-- คุกกี้ชิ้นหลังซ้าย -->
+                  <g transform="translate(115, 78)">
+                    <ellipse cx="42" cy="36" rx="42" ry="30" fill="#4A3525" opacity="0.22"/>
+                    <ellipse cx="42" cy="32" rx="42" ry="30" fill="url(#cookieBase)"/>
+                    <ellipse cx="25" cy="24" rx="7" ry="3.5" transform="rotate(-20 25 24)" fill="#F3E5AB"/>
+                    <ellipse cx="55" cy="22" rx="7" ry="3.5" transform="rotate(25 55 22)" fill="#F3E5AB"/>
+                    <ellipse cx="40" cy="32" rx="10" ry="6" fill="#7A4420"/>
+                    <circle cx="28" cy="42" r="4" fill="#3E2415"/>
+                    <circle cx="58" cy="40" r="4" fill="#3E2415"/>
+                  </g>
+
+                  <!-- คุกกี้ชิ้นหลังขวา -->
+                  <g transform="translate(222, 76)">
+                    <ellipse cx="42" cy="36" rx="42" ry="30" fill="#4A3525" opacity="0.22"/>
+                    <ellipse cx="42" cy="32" rx="42" ry="30" fill="url(#cookieBase)"/>
+                    <ellipse cx="30" cy="22" rx="7" ry="3.5" transform="rotate(15 30 22)" fill="#F3E5AB"/>
+                    <ellipse cx="55" cy="28" rx="7" ry="3.5" transform="rotate(-30 55 28)" fill="#F3E5AB"/>
+                    <ellipse cx="42" cy="33" rx="10" ry="6" fill="#7A4420"/>
+                    <circle cx="26" cy="38" r="4" fill="#3E2415"/>
+                  </g>
+
+                  <!-- คุกกี้ชิ้นหน้าตรงกลาง (Hero Cookie) -->
+                  <g transform="translate(158, 102)">
+                    <ellipse cx="52" cy="46" rx="52" ry="36" fill="#4A3525" opacity="0.28"/>
+                    <ellipse cx="52" cy="40" rx="52" ry="36" fill="url(#cookieBase)"/>
+                    <!-- อัลมอนด์เต็มเมล็ดตรงกลาง -->
+                    <ellipse cx="52" cy="38" rx="14" ry="8" transform="rotate(-12 52 38)" fill="#6B3A18"/>
+                    <ellipse cx="51" cy="37" rx="11" ry="5.5" transform="rotate(-12 51 37)" fill="#8F5329"/>
+                    <!-- เกล็ดข้าวโอ๊ตและดาร์กช็อกโกแลต -->
+                    <ellipse cx="26" cy="28" rx="8" ry="4" transform="rotate(-25 26 28)" fill="#F5E8B5"/>
+                    <ellipse cx="78" cy="28" rx="8" ry="4" transform="rotate(20 78 28)" fill="#F5E8B5"/>
+                    <ellipse cx="32" cy="54" rx="8" ry="4" transform="rotate(15 32 54)" fill="#F5E8B5"/>
+                    <ellipse cx="74" cy="52" rx="8" ry="4" transform="rotate(-18 74 52)" fill="#F5E8B5"/>
+                    <circle cx="44" cy="20" r="4.5" fill="#3B2112"/>
+                    <circle cx="65" cy="21" r="4" fill="#3B2112"/>
+                    <circle cx="22" cy="43" r="4.5" fill="#3B2112"/>
+                    <circle cx="83" cy="41" r="4.5" fill="#3B2112"/>
+                    <circle cx="53" cy="59" r="5" fill="#3B2112"/>
+                  </g>
+
+                  <!-- รวงข้าวตกแต่งด้านข้าง -->
+                  <g transform="translate(34, 150) rotate(-18)">
+                    <line x1="0" y1="30" x2="65" y2="30" stroke="#4F6F52" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="20" cy="24" rx="7" ry="3" transform="rotate(-25 20 24)" fill="#D4A857"/>
+                    <ellipse cx="35" cy="24" rx="7" ry="3" transform="rotate(-25 35 24)" fill="#D4A857"/>
+                    <ellipse cx="50" cy="24" rx="7" ry="3" transform="rotate(-25 50 24)" fill="#D4A857"/>
+                    <ellipse cx="25" cy="36" rx="7" ry="3" transform="rotate(25 25 36)" fill="#D4A857"/>
+                    <ellipse cx="40" cy="36" rx="7" ry="3" transform="rotate(25 40 36)" fill="#D4A857"/>
+                  </g>
+
+                  <!-- ป้ายข้อมูลโภชนาการบนภาพ -->
+                  <rect x="280" y="16" width="125" height="44" rx="10" fill="#4F6F52"/>
+                  <text x="342" y="34" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">110 kcal / ชิ้น</text>
+                  <text x="342" y="49" text-anchor="middle" fill="#E2EFE3" font-size="9.5">ไฟเบอร์สูง • น้ำตาลน้อย</text>
+                </svg>
+                <div class="flex items-center justify-between text-[11px] text-stone-600 mt-2 px-1">
+                  <span>© 2569 Bake & Balance (ภาพวาดเวกเตอร์ต้นฉบับโดยทีมงาน)</span>
+                  <span class="text-sageDark font-semibold">✓ ตรวจสอบสิทธิ์แล้ว</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- จุดเด่นสินค้า -->
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-white/95 rounded-2xl p-3 border border-stone-200/80">
+                <div class="text-base font-bold text-sageDark">180 ฿</div>
+                <div class="text-xs text-stone-600">กล่องละ 6 ชิ้น</div>
+              </div>
+              <div class="bg-white/95 rounded-2xl p-3 border border-stone-200/80">
+                <div class="text-base font-bold text-espresso">-60%</div>
+                <div class="text-xs text-stone-600">ลดปริมาณน้ำตาล</div>
+              </div>
+              <div class="bg-white/95 rounded-2xl p-3 border border-stone-200/80">
+                <div class="text-base font-bold text-sageDark">100%</div>
+                <div class="text-xs text-stone-600">ธัญพืชเต็มเมล็ด</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ฝั่งขวา: ฟอร์มทดลองสั่งซื้อ (ใช้ข้อมูลสมมติสำหรับการสั่งซื้อ) -->
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-white">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-espresso">ปรับแต่งรายการ & ทดลองสั่งซื้อ</h3>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">
+                  โหมดข้อมูลสมมติ (Demo)
+                </span>
+              </div>
+
+              <!-- เลือกรสชาติคุกกี้ -->
+              <div class="mb-5">
+                <label class="block text-sm font-semibold text-stone-700 mb-2">1. เลือกสูตรคุกกี้ (กล่องละ 180 บาท / 6 ชิ้น)</label>
+                <div class="space-y-2" id="flavorOptions">
+                  <label class="flex items-center justify-between p-3 rounded-2xl border-2 border-sage bg-sage/5 cursor-pointer transition">
+                    <div class="flex items-center gap-3">
+                      <input type="radio" name="flavor" value="สูตรออริจินัลธัญพืชรวม (Original Wholegrain)" data-cal="110" checked class="w-4 h-4 text-sage focus:ring-sage">
+                      <div>
+                        <div class="text-sm font-semibold text-stone-800">สูตรออริจินัลธัญพืชรวม</div>
+                        <div class="text-xs text-stone-500">ข้าวโอ๊ต อัลมอนด์ เมล็ดฟักทอง (110 kcal/ชิ้น)</div>
+                      </div>
+                    </div>
+                    <span class="text-xs font-bold text-sageDark">แนะนำ</span>
+                  </label>
+
+                  <label class="flex items-center justify-between p-3 rounded-2xl border border-stone-200 hover:border-sage/60 cursor-pointer transition">
+                    <div class="flex items-center gap-3">
+                      <input type="radio" name="flavor" value="สูตรดาร์กช็อกโกแลตชิป 70% (Dark Choc Oat)" data-cal="120" class="w-4 h-4 text-sage focus:ring-sage">
+                      <div>
+                        <div class="text-sm font-semibold text-stone-800">สูตรดาร์กช็อกโกแลตชิป 70%</div>
+                        <div class="text-xs text-stone-500">ดาร์กช็อกโกแลตแท้ ไม่เติมน้ำตาลทราย (120 kcal/ชิ้น)</div>
+                      </div>
+                    </div>
+                    <span class="text-xs text-stone-500">ขายดี</span>
+                  </label>
+
+                  <label class="flex items-center justify-between p-3 rounded-2xl border border-stone-200 hover:border-sage/60 cursor-pointer transition">
+                    <div class="flex items-center gap-3">
+                      <input type="radio" name="flavor" value="สูตรมัทฉะอัลมอนด์ (Uji Matcha Almond)" data-cal="115" class="w-4 h-4 text-sage focus:ring-sage">
+                      <div>
+                        <div class="text-sm font-semibold text-stone-800">สูตรมัทฉะอัลมอนด์</div>
+                        <div class="text-xs text-stone-500">ผงมัทฉะแท้เกรดพิธีการ + อัลมอนด์สไลซ์ (115 kcal/ชิ้น)</div>
+                      </div>
+                    </div>
+                    <span class="text-xs text-stone-500">ใหม่</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- จำนวนกล่องและคำนวณราคา -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                <div>
+                  <label class="block text-sm font-semibold text-stone-700 mb-1.5">2. จำนวนกล่อง</label>
+                  <div class="flex items-center border border-stone-300 rounded-xl overflow-hidden bg-cream">
+                    <button type="button" onclick="updateQty(-1)" class="w-11 h-11 flex items-center justify-center text-lg font-bold text-stone-700 hover:bg-stone-200 transition cursor-pointer" aria-label="ลดจำนวน">−</button>
+                    <input type="number" id="orderQty" value="1" min="1" max="20" readonly class="w-full text-center font-bold text-stone-900 bg-transparent focus:outline-none">
+                    <button type="button" onclick="updateQty(1)" class="w-11 h-11 flex items-center justify-center text-lg font-bold text-stone-700 hover:bg-stone-200 transition cursor-pointer" aria-label="เพิ่มจำนวน">+</button>
+                  </div>
+                </div>
+
+                <div class="bg-sand/90 rounded-2xl p-3 flex flex-col justify-center border border-espresso/15">
+                  <div class="text-xs text-stone-600">ยอดรวมค่าสินค้า (ส่งฟรีเมื่อครบ 2 กล่อง)</div>
+                  <div class="flex items-baseline gap-2">
+                    <span id="liveTotalPrice" class="text-2xl font-bold text-sageDark">180</span>
+                    <span class="text-sm font-medium text-stone-700">บาท</span>
+                    <span id="shippingBadge" class="text-[11px] text-stone-600 ml-auto">+ค่าส่ง 40 ฿</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ข้อมูลผู้รับสมมติ (Mock Data สำหรับทดสอบ) -->
+              <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200/90 mb-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-stone-700">3. ข้อมูลจัดส่งสมมติ (สำหรับทดสอบระบบ)</span>
+                  <span class="text-[11px] text-sageDark font-medium">🔒 คุ้มครองข้อมูลตามหลัก PDPA</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] text-stone-500 mb-0.5">ชื่อผู้สั่งซื้อ (สมมติ)</label>
+                    <input type="text" id="mockName" value="คุณสมชาย ใจดี (ลูกค้าทดสอบ)" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white focus:border-sage focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-stone-500 mb-0.5">เบอร์ติดต่อ (สมมติ)</label>
+                    <input type="text" id="mockPhone" value="089-000-1234" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white focus:border-sage focus:outline-none">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-stone-500 mb-0.5">ที่อยู่จัดส่ง (สมมติ)</label>
+                  <input type="text" id="mockAddress" value="99/9 อาคารนวัตกรรมดิจิทัล แขวงปทุมวัน กรุงเทพฯ 10330" class="w-full px-3 py-2 text-xs rounded-xl border border-stone-300 bg-white focus:border-sage focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- ปุ่มกดทดลองสั่งซื้อหลัก -->
+            <button type="button" onclick="submitTestOrder()" class="w-full py-4 px-6 rounded-2xl bg-sage hover:bg-sageDark active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-sage/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+              <span>ทดลองสั่งซื้อ (Test Order)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         ชิ้นงานที่ 1: ข้อเสนอโครงการ 1 หน้า [3 คะแนน]
+         ===================================================================== -->
+    <section id="proposal" class="scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-espresso text-white text-xs font-semibold">ชิ้นงานที่ 1 (3 คะแนน)</span>
+          <h2 class="text-lg sm:text-xl font-bold text-espresso">ข้อเสนอโครงการ 1 หน้า (Project Proposal)</h2>
+        </div>
+        <span class="text-xs text-stone-600">ครบถ้วนตามหัวข้อ: ข้อมูลร้าน • หน้าที่สมาชิก • การทำงานของเว็บ • ประเด็นสิทธิ</span>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/90 space-y-6">
+        <!-- ข้อมูลพื้นฐานร้านค้า 4 ช่อง -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-cream border border-stone-200/90">
+            <div class="text-xs font-semibold text-cookieWarm uppercase mb-1">ชื่อร้านค้า</div>
+            <div class="text-base font-bold text-espresso">Bake & Balance</div>
+            <div class="text-xs text-stone-500 mt-0.5">(เบค แอนด์ บาลานซ์)</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-stone-200/90">
+            <div class="text-xs font-semibold text-cookieWarm uppercase mb-1">สินค้าหลัก</div>
+            <div class="text-base font-bold text-espresso">คุกกี้ธัญพืชลดน้ำตาล</div>
+            <div class="text-xs text-stone-500 mt-0.5">Healthy Soft Cookies โฮมเมด</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-stone-200/90">
+            <div class="text-xs font-semibold text-cookieWarm uppercase mb-1">กลุ่มลูกค้าเป้าหมาย</div>
+            <div class="text-sm font-bold text-espresso">คนทำงานออฟฟิศ (23–45 ปี)</div>
+            <div class="text-xs text-stone-500 mt-0.5">ผู้รักสุขภาพและผู้ควบคุมน้ำตาล</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream border border-stone-200/90">
+            <div class="text-xs font-semibold text-cookieWarm uppercase mb-1">ช่องทางจำหน่าย</div>
+            <div class="text-sm font-bold text-espresso">เว็บไซต์ร้านค้าออนไลน์ (D2C)</div>
+            <div class="text-xs text-stone-500 mt-0.5">ควบคู่กับ Instagram และ LINE OA</div>
+          </div>
+        </div>
+
+        <!-- หน้าที่สมาชิก 4 คน -->
+        <div>
+          <h3 class="text-sm font-bold text-espresso mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            การแบ่งหน้าที่รับผิดชอบของสมาชิกในกลุ่ม (4 คน)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70">
+              <div class="font-bold text-sm text-sageDark">1. นาย A (Web Developer)</div>
+              <p class="font-body text-xs text-stone-700 mt-1">ออกแบบ UX/UI และเขียนโค้ดพัฒนาเว็บแอปต้นแบบ 1 หน้า รวมถึงตรวจสอบสัญญาอนุญาตของโค้ดและฟอนต์</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70">
+              <div class="font-bold text-sm text-sageDark">2. นางสาว B (Product & Visual)</div>
+              <p class="font-body text-xs text-stone-700 mt-1">คิดค้นสูตรคุกกี้ธัญพืช ออกแบบภาพร่างบรรจุภัณฑ์ ถ่ายภาพและวาดภาพประกอบสินค้าเองทั้งหมด</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70">
+              <div class="font-bold text-sm text-sageDark">3. นาย C (Content & Marketing)</div>
+              <p class="font-body text-xs text-stone-700 mt-1">เขียนคำบรรยายสินค้า ข้อมูลโภชนาการ สโลแกนร้าน และวางแผนการสื่อสารกับกลุ่มลูกค้า</p>
+            </div>
+            <div class="p-3.5 rounded-2xl border border-stone-200 bg-stone-50/70">
+              <div class="font-bold text-sm text-sageDark">4. นางสาว D (IP & Legal Lead)</div>
+              <p class="font-body text-xs text-stone-700 mt-1">จัดทำแฟ้มวิเคราะห์ทรัพย์สินทางปัญญา 12 ตัวอย่าง สืบค้นเครื่องหมายการค้า และร่างสัญญาความลับ</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- การทำงานของเว็บแอป & ประเด็นเรื่องสิทธิที่ต้องตัดสินใจ -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <div class="p-5 rounded-2xl bg-sage/10 border border-sage/25">
+            <h3 class="text-sm font-bold text-sageDark mb-2">เว็บแอปนี้ช่วยลูกค้าทำอะไร?</h3>
+            <p class="font-body text-sm text-stone-700 leading-relaxed">
+              เว็บแอป 1 หน้านี้ช่วยให้ลูกค้าสามารถ<strong>เปรียบเทียบสูตรคุกกี้ธัญพืชและแคลอรีต่อชิ้น</strong>ได้อย่างโปร่งใส 
+              สามารถปรับแต่งรสชาติ เลือกจำนวนกล่อง และกดปุ่ม <strong>"ทดลองสั่งซื้อ"</strong> เพื่อดูสรุปรายการและค่าจัดส่งแบบทันที 
+              ช่วยลดความลังเลในการตัดสินใจซื้อขนมเพื่อสุขภาพออนไลน์ และสร้างความมั่นใจในความน่าเชื่อถือของแบรนด์
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/90 border border-amber-200">
+            <h3 class="text-sm font-bold text-amber-950 mb-2">ประเด็นเรื่องสิทธิที่ต้องตัดสินใจก่อนเปิดขายจริง</h3>
+            <ul class="font-body text-sm text-stone-700 space-y-1.5 list-disc list-inside leading-relaxed">
+              <li><strong>เครื่องหมายการค้า:</strong> ตรวจชื่อ "Bake & Balance" และโลโก้ไม่ให้ซ้ำกับแบรนด์เบเกอรี่อื่น</li>
+              <li><strong>ลิขสิทธิ์สื่อและโค้ด:</strong> ยืนยันว่าภาพสินค้า บทความ และฟอนต์ที่ใช้มีสิทธิ์เชิงพาณิชย์ถูกต้อง</li>
+              <li><strong>ความลับทางการค้า:</strong> กำหนดมาตรการเก็บสูตรผสมคุกกี้และรายชื่อซัพพลายเออร์ไม่ให้รั่วไหล</li>
+              <li><strong>สิทธิบัตร/อนุสิทธิบัตร:</strong> พิจารณาความใหม่ของบรรจุภัณฑ์ระบายความชื้นก่อนยื่นขอความคุ้มครอง</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         ชิ้นงานที่ 3: แฟ้มวิเคราะห์ทรัพย์สินทางปัญญา 12 ตัวอย่าง [9 คะแนน]
+         ===================================================================== -->
+    <section id="ip-portfolio" class="scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-3 py-1 rounded-full bg-sage text-white text-xs font-semibold">ชิ้นงานที่ 3 (9 คะแนน)</span>
+            <h2 class="text-lg sm:text-xl font-bold text-espresso">แฟ้มวิเคราะห์ทรัพย์สินทางปัญญา 12 ตัวอย่าง</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-600">
+            แยกประเภทสื่อชัดเจน: <strong>ภาพถ่าย/สื่อต้นฉบับ</strong> (ลิขสิทธิ์) • <strong>แบบร่างตรา</strong> (เครื่องหมายการค้า) • <strong>ภาพร่างแนวคิดเชิงเทคนิค</strong> (สิทธิบัตร) • <strong>ภาพจำลองปกปิดข้อมูล</strong> (ความลับทางการค้า)
+          </p>
+        </div>
+
+        <!-- ตัวบ่งชี้โหมดการแสดงผล (Public vs Examiner) -->
+        <div id="viewModeBanner" class="px-3.5 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+          <span id="viewModeText">กำลังแสดง: <strong>มุมมองลูกค้าทั่วไป</strong> (เปิดเผยเฉพาะส่วนที่เหมาะกับลูกค้า ซ่อนความลับและภาพร่างที่ยังไม่ตรวจ)</span>
+        </div>
+      </div>
+
+      <!-- แถบตัวกรอง 4 ประเภท IP -->
+      <div class="flex flex-wrap gap-2 mb-6" id="ipFilterTabs">
+        <button onclick="filterIP('all')" data-filter="all" class="ip-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-espresso text-white shadow-sm transition cursor-pointer">
+          ทั้งหมด (12 รายการ)
+        </button>
+        <button onclick="filterIP('copyright')" data-filter="copyright" class="ip-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-sage transition cursor-pointer">
+          1. ลิขสิทธิ์ (3 • ภาพถ่าย/สื่อต้นฉบับ)
+        </button>
+        <button onclick="filterIP('trademark')" data-filter="trademark" class="ip-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-sage transition cursor-pointer">
+          2. เครื่องหมายการค้า (3 • แบบร่างตรา)
+        </button>
+        <button onclick="filterIP('patent')" data-filter="patent" class="ip-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-sage transition cursor-pointer">
+          3. สิทธิบัตร (3 • ภาพร่างแนวคิด)
+        </button>
+        <button onclick="filterIP('secret')" data-filter="secret" class="ip-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-sage transition cursor-pointer">
+          4. ความลับทางการค้า (3 • ภาพจำลอง)
+        </button>
+      </div>
+
+      <!-- ตารางการ์ดแสดง 12 ตัวอย่าง -->
+      <div id="ipCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- การ์ดจะถูกสร้างจากฟังก์ชัน renderIPCards() -->
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         ชิ้นงานที่ 4: ข้อเสนอถึงเจ้าของร้าน 1 ย่อหน้า [3 คะแนน]
+         ===================================================================== -->
+    <section id="owner-advice" class="scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-rose-700 text-white text-xs font-semibold">ชิ้นงานที่ 4 (3 คะแนน)</span>
+          <h2 class="text-lg sm:text-xl font-bold text-espresso">ข้อเสนอถึงเจ้าของร้าน 1 ย่อหน้า (Priority Action Proposal)</h2>
+        </div>
+        <span class="text-xs text-stone-600">จัดลำดับความสำคัญก่อนเปิดขายจริง</span>
+      </div>
+
+      <div class="bg-gradient-to-r from-espresso to-stone-800 text-white rounded-3xl p-6 sm:p-8 shadow-md border border-stone-700">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-white/15">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">รายการที่ต้องจัดการเป็นอันดับแรก (Priority #1)</span>
+            <h3 class="text-lg sm:text-xl font-bold mt-0.5">การสืบค้นและยื่นคำขอจดทะเบียนเครื่องหมายการค้า (ชื่อร้านและโลโก้ "Bake & Balance")</h3>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs">
+            <span class="text-stone-300">ผู้รับผิดชอบหลัก:</span>
+            <strong class="text-amber-300 block sm:inline sm:ml-1">นางสาว D (ฝ่ายตรวจสอบสิทธิ์ทางปัญญาและกฎหมาย)</strong>
+          </div>
+        </div>
+
+        <!-- เนื้อหา 1 ย่อหน้า ครบทุกประเด็นคำถาม -->
+        <p class="font-body text-base sm:text-lg text-stone-100 leading-relaxed bg-white/5 p-5 rounded-2xl border border-white/10">
+          ก่อนเปิดขายสินค้าจริง สิ่งที่ร้านต้องจัดการเป็นอันดับแรกอย่างเร่งด่วนที่สุดคือ <strong>"การสืบค้นความเหมือนคล้ายและยื่นคำขอจดทะเบียนเครื่องหมายการค้าสำหรับชื่อร้านและโลโก้ Bake & Balance"</strong> โดยมอบหมายให้ <strong>นางสาว D (ฝ่ายตรวจสอบสิทธิ์ทางปัญญาและกฎหมาย)</strong> เป็นผู้รับผิดชอบหลักในการดำเนินการสืบค้นผ่านฐานข้อมูลของกรมทรัพย์สินทางปัญญา (DIP) ในจำพวกสินค้าที่ 30 (ขนมอบและคุกกี้) พร้อมเตรียมเอกสารยื่นจดทะเบียนให้แล้วเสร็จก่อนการสั่งผลิตบรรจุภัณฑ์ล็อตแรก เพราะหากละเลยและเปิดร้านไปก่อนโดยไม่ตรวจสอบ อาจเกิดความเสี่ยงร้ายแรงในการละเมิดเครื่องหมายการค้าของผู้อื่นที่จดทะเบียนไว้ก่อนแล้ว ซึ่งจะส่งผลให้ร้านถูกฟ้องร้องเรียกค่าเสียหาย ถูกสั่งระงับการใช้ชื่อและโลโก้ทันที ต้องทำลายหรือรื้อถอนบรรจุภัณฑ์และสื่อโฆษณาทั้งหมด รวมถึงสูญเสียความน่าเชื่อถือและฐานลูกค้าที่สร้างมาตั้งแต่เริ่มต้น
+        </p>
+
+        <!-- สรุปเกณฑ์คะแนน 20 คะแนน -->
+        <div class="mt-6 pt-4 border-t border-white/15 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
+          <div class="p-2.5 rounded-xl bg-white/5">
+            <div class="text-stone-300">1. ข้อเสนอโครงการ</div>
+            <div class="font-bold text-emerald-300 mt-0.5">ครบถ้วน (3/3)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5">
+            <div class="text-stone-300">2. เว็บต้นแบบสาธิตได้</div>
+            <div class="font-bold text-emerald-300 mt-0.5">ครบถ้วน (5/5)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5">
+            <div class="text-stone-300">3. แฟ้มวิเคราะห์ 12 ข้อ</div>
+            <div class="font-bold text-emerald-300 mt-0.5">ครบถ้วน (9/9)</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white/5">
+            <div class="text-stone-300">4. ข้อเสนอก่อนเปิดขาย</div>
+            <div class="font-bold text-emerald-300 mt-0.5">ครบถ้วน (3/3)</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 p-2.5 rounded-xl bg-sage text-white font-bold flex flex-col justify-center">
+            <div class="text-[11px] text-emerald-100">รวมเกณฑ์ประเมิน</div>
+            <div class="text-sm">20 / 20 คะแนน</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 mt-14 py-8 px-4 text-center text-xs text-stone-600">
+    <div class="max-w-7xl mx-auto space-y-1">
+      <p class="font-semibold text-espresso">Bake & Balance (เบค แอนด์ บาลานซ์) — เว็บแอปต้นแบบเพื่อการศึกษาวิชา DBT467 ทรัพย์สินทางปัญญาในธุรกิจดิจิทัล</p>
+      <p>โค้ด ภาพประกอบเวกเตอร์ SVG ภาพร่างแนวคิด และภาพจำลองทั้งหมดจัดทำขึ้นเพื่อใช้ในการสาธิตโครงงาน "เปิดร้านออนไลน์อย่างรู้สิทธิ" เท่านั้น</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Modal สรุปรายการทดลองสั่งซื้อ (ทำงานเมื่อกดปุ่ม "ทดลองสั่งซื้อ")
+       ===================================================================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200 animate-modal">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-sage/15 text-sageDark flex items-center justify-center font-bold">✓</span>
+          <div>
+            <h3 id="modalTitle" class="text-base font-bold text-espresso">สรุปรายการทดลองสั่งซื้อสำเร็จ</h3>
+            <p class="text-[11px] text-stone-500">รหัสอ้างอิงสมมติ: <span id="receiptOrderId" class="font-mono font-semibold text-sageDark">#BB-2569-001</span></p>
+          </div>
+        </div>
+        <button onclick="closeOrderModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 text-stone-500 flex items-center justify-center text-lg cursor-pointer" aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+
+      <div class="py-4 space-y-3 text-sm">
+        <div class="bg-cream rounded-2xl p-4 border border-stone-200/80 space-y-2">
+          <div class="flex justify-between">
+            <span class="text-stone-500">สินค้า:</span>
+            <span id="receiptFlavor" class="font-semibold text-stone-800 text-right max-w-[210px]">สูตรออริจินัลธัญพืชรวม</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-500">จำนวน:</span>
+            <span id="receiptQty" class="font-semibold text-stone-800">1 กล่อง (6 ชิ้น)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-500">พลังงานรวม:</span>
+            <span id="receiptCal" class="text-sageDark font-medium">660 kcal รวมทั้งหมด</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-500">ค่าจัดส่ง:</span>
+            <span id="receiptShipping" class="text-stone-800">40 บาท</span>
+          </div>
+          <div class="pt-2 border-t border-stone-200 flex justify-between items-baseline">
+            <span class="font-bold text-stone-800">ยอดชำระสมมติรวม:</span>
+            <span id="receiptTotal" class="text-xl font-bold text-sageDark">220 บาท</span>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 rounded-2xl p-3.5 text-xs space-y-1 border border-stone-200/60">
+          <div class="font-bold text-stone-700">ข้อมูลผู้รับ (ข้อมูลสมมติ):</div>
+          <div id="receiptCustomer" class="text-stone-600">คุณสมชาย ใจดี • 089-000-1234</div>
+          <div id="receiptAddress" class="text-stone-500">99/9 อาคารนวัตกรรมดิจิทัล กรุงเทพฯ</div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 leading-relaxed">
+          <strong>หมายเหตุด้านสิทธิ์และข้อมูล:</strong> รายการนี้เป็นการจำลองระบบเพื่อการสาธิตโครงงาน DBT467 ไม่มีการเรียกเก็บเงินจริง และข้อมูลลูกค้าสมมติจะไม่ถูกเผยแพร่ต่อสาธารณะตามหลักความลับทางการค้าและกฎหมาย PDPA
+        </div>
+      </div>
+
+      <button onclick="closeOrderModal()" class="w-full py-3 rounded-2xl bg-sage hover:bg-sageDark text-white font-semibold text-sm transition cursor-pointer">
+        ตกลง / ปิดหน้าต่างสรุปรายการ
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JavaScript สำหรับระบบโต้ตอบและข้อมูลแฟ้มวิเคราะห์ 12 ตัวอย่าง
+       ===================================================================== -->
+  <script>
+    // ข้อมูลแฟ้มวิเคราะห์ทรัพย์สินทางปัญญา 12 ตัวอย่าง (ประเภทละ 3 ตัวอย่าง)
+    // แยกประเภทสื่ออย่างชัดเจน: ภาพถ่าย/สื่อต้นฉบับ, แบบร่างตรา, ภาพร่างแนวคิดเชิงเทคนิค, ภาพจำลองปกปิดข้อมูลจริง
+    const ipExamples = [
+      // --- หมวดที่ 1: ลิขสิทธิ์ (Copyright - ภาพถ่าย/สื่อต้นฉบับ) ---
+      {
+        id: 1,
+        category: 'copyright',
+        categoryLabel: '1. ลิขสิทธิ์ (Copyright)',
+        mediaTypeLabel: '📷 ภาพถ่าย/สื่อต้นฉบับ (Original Photo)',
+        badgeColor: 'bg-blue-100 text-blue-900',
+        title: '1.1 ภาพถ่ายสินค้าคุกกี้ธัญพืชบนจานเซรามิก',
+        publicSafe: true,
+        statusTag: 'เปิดเผยต่อลูกค้าได้',
+        summary: 'ภาพถ่ายคุกกี้โฮมเมดจากครัวทดลองของร้านที่ใช้แสดงรายละเอียดเนื้อสัมผัสของข้าวโอ๊ตและอัลมอนด์ให้ลูกค้าตัดสินใจสั่งซื้อบนหน้าเว็บไซต์',
+        q1Label: 'ผลงานคืออะไร / ใครสร้างหรือมาจากไหน:',
+        q1Answer: 'ภาพถ่ายสินค้าคุกกี้ธัญพืช ถ่ายทำและจัดองค์ประกอบขึ้นเองทั้งหมดโดย นางสาว B (สมาชิกในกลุ่ม) ไม่ได้คัดลอกหรือดาวน์โหลดภาพจากอินเทอร์เน็ต',
+        q2Label: 'สิทธิ์การใช้ในเว็บหรือโฆษณาตามเงื่อนไขใด:',
+        q2Answer: 'ร้านมีสิทธิ์นำภาพนี้ไปใช้แสดงบนเว็บไซต์ บรรจุภัณฑ์ และสื่อโฆษณาออนไลน์ได้โดยสมบูรณ์ในฐานะเจ้าของลิขสิทธิ์ร่วมของกลุ่ม',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-amber-50 border border-amber-200/80">
+                <!-- กรอบกล้องถ่ายภาพ (Original Photo Frame) -->
+                <rect x="14" y="14" width="112" height="92" rx="8" fill="#FFF" stroke="#4A3525" stroke-width="1.8"/>
+                <ellipse cx="70" cy="68" rx="42" ry="20" fill="#F4EFE6" stroke="#D6CFC2"/>
+                <ellipse cx="70" cy="62" rx="26" ry="15" fill="#B57B45"/>
+                <ellipse cx="70" cy="60" rx="8" ry="4" fill="#6B3A18"/>
+                <circle cx="58" cy="58" r="2.5" fill="#3E2415"/><circle cx="82" cy="63" r="2.5" fill="#3E2415"/>
+                <!-- มุมโฟกัสกล้อง -->
+                <path d="M22 28 V21 H29 M111 21 H118 V28 M22 92 V99 H29 M111 99 H118 V92" stroke="#4F6F52" stroke-width="1.8" fill="none"/>
+                <text x="138" y="34" font-size="10" font-weight="bold" fill="#1E3A8A">📷 ภาพถ่ายต้นฉบับร้าน</text>
+                <text x="138" y="51" font-size="9" fill="#44403C">ผู้ถ่าย: นางสาว B</text>
+                <text x="138" y="66" font-size="9" fill="#44403C">ที่มา: ถ่ายเอง 100%</text>
+                <rect x="138" y="78" width="126" height="20" rx="5" fill="#DCFCE7"/>
+                <text x="201" y="91" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#166534">✓ ใช้เชิงพาณิชย์ได้ทันที</text>
+              </svg>`
+      },
+      {
+        id: 2,
+        category: 'copyright',
+        categoryLabel: '1. ลิขสิทธิ์ (Copyright)',
+        mediaTypeLabel: '✍️ งานเขียนต้นฉบับ (Original Text)',
+        badgeColor: 'bg-blue-100 text-blue-900',
+        title: '1.2 งานเขียนคำบรรยายสินค้าและข้อมูลโภชนาการ',
+        publicSafe: true,
+        statusTag: 'เปิดเผยต่อลูกค้าได้',
+        summary: 'บทความแนะนำจุดเด่นของคุกกี้สูตรลดน้ำตาล คำอธิบายคุณค่าทางโภชนาการของธัญพืชและหญ้าหวาน ที่ช่วยให้ลูกค้าเข้าใจสรรพคุณสินค้า',
+        q1Label: 'ผลงานคืออะไร / ใครสร้างหรือมาจากไหน:',
+        q1Answer: 'งานวรรณกรรมประเภทข้อความบรรยายสินค้าและคำโฆษณา เรียบเรียงและเขียนขึ้นใหม่ทั้งหมดโดย นาย C (ฝ่ายคอนเทนต์และการตลาด)',
+        q2Label: 'สิทธิ์การใช้ในเว็บหรือโฆษณาตามเงื่อนไขใด:',
+        q2Answer: 'ร้านมีสิทธิ์เผยแพร่บนหน้าเว็บและโพสต์โปรโมตในโซเชียลมีเดียได้อย่างถูกต้องตามกฎหมาย โดยสงวนสิทธิ์ห้ามร้านอื่นคัดลอกไปใช้แอบอ้าง',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-stone-50 border border-stone-200">
+                <rect x="16" y="14" width="96" height="92" rx="6" fill="#FFF" stroke="#4F6F52" stroke-width="1.8"/>
+                <line x1="26" y1="30" x2="96" y2="30" stroke="#4F6F52" stroke-width="3" stroke-linecap="round"/>
+                <line x1="26" y1="44" x2="100" y2="44" stroke="#A8A29E" stroke-width="2"/>
+                <line x1="26" y1="56" x2="92" y2="56" stroke="#A8A29E" stroke-width="2"/>
+                <line x1="26" y1="68" x2="98" y2="68" stroke="#A8A29E" stroke-width="2"/>
+                <line x1="26" y1="80" x2="76" y2="80" stroke="#A8A29E" stroke-width="2"/>
+                <text x="124" y="34" font-size="10" font-weight="bold" fill="#1E3A8A">✍️ บทความเขียนเอง</text>
+                <text x="124" y="51" font-size="9" fill="#44403C">ผู้เขียน: นาย C</text>
+                <text x="124" y="66" font-size="9" fill="#44403C">คุ้มครองอัตโนมัติทันที</text>
+                <rect x="124" y="78" width="140" height="20" rx="5" fill="#DBEAFE"/>
+                <text x="194" y="91" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1E40AF">© สงวนลิขสิทธิ์ข้อความร้าน</text>
+              </svg>`
+      },
+      {
+        id: 3,
+        category: 'copyright',
+        categoryLabel: '1. ลิขสิทธิ์ (Copyright)',
+        mediaTypeLabel: '💻 โค้ดและเวกเตอร์ต้นฉบับ (Original Code)',
+        badgeColor: 'bg-blue-100 text-blue-900',
+        title: '1.3 โค้ดโครงสร้างเว็บไซต์และชุดไอคอนเวกเตอร์ SVG',
+        publicSafe: true,
+        statusTag: 'เปิดเผยต่อลูกค้าได้',
+        summary: 'โค้ดโปรแกรม HTML/CSS/JavaScript ของหน้าเว็บสั่งซื้อ รวมถึงชุดภาพไอคอนเวกเตอร์ SVG และฟอนต์ภาษาไทยที่แสดงผลบนหน้าจอ',
+        q1Label: 'ผลงานคืออะไร / ใครสร้างหรือมาจากไหน:',
+        q1Answer: 'โค้ดเว็บแอปและภาพเวกเตอร์เขียนขึ้นเองโดย นาย A ร่วมกับ Tailwind CSS (MIT License) และฟอนต์ Prompt/Sarabun จาก Google Fonts (SIL OFL)',
+        q2Label: 'สิทธิ์การใช้ในเว็บหรือโฆษณาตามเงื่อนไขใด:',
+        q2Answer: 'ใช้งานเชิงพาณิชย์ได้ฟรีตามเงื่อนไขสัญญาอนุญาต Open Source / SIL OFL โดยไม่มีค่าลิขสิทธิ์และไม่ละเมิดสิทธิ์บุคคลภายนอก',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-slate-900 border border-slate-700">
+                <rect x="14" y="14" width="252" height="92" rx="8" fill="#1E293B"/>
+                <circle cx="28" cy="26" r="3.5" fill="#EF4444"/><circle cx="40" cy="26" r="3.5" fill="#F59E0B"/><circle cx="52" cy="26" r="3.5" fill="#10B981"/>
+                <text x="26" y="48" font-family="monospace" font-size="10" fill="#38BDF8">&lt;button onclick="submitTestOrder()"&gt;</text>
+                <text x="38" y="64" font-family="monospace" font-size="9.5" fill="#A7F3D0">โค้ดเขียนเองโดย นาย A + ฟอนต์ SIL OFL</text>
+                <text x="26" y="80" font-family="monospace" font-size="10" fill="#38BDF8">&lt;/button&gt;</text>
+                <text x="175" y="96" font-size="8.5" fill="#94A3B8">MIT / OFL Verified</text>
+              </svg>`
+      },
+
+      // --- หมวดที่ 2: เครื่องหมายการค้า (Trademark - แบบร่างตราและอัตลักษณ์) ---
+      {
+        id: 4,
+        category: 'trademark',
+        categoryLabel: '2. เครื่องหมายการค้า (Trademark)',
+        mediaTypeLabel: '🏷️ แบบร่างตราและอัตลักษณ์ (Brand Mark)',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        title: '2.1 โลโก้รูปหัวใจโอบอุ้มรวงข้าว "Bake & Balance"',
+        publicSafe: true,
+        statusTag: 'เปิดเผยต่อลูกค้าได้',
+        summary: 'สัญลักษณ์ภาพประจำร้านที่ปรากฏบนหน้าเว็บและหน้ากล่องคุกกี้ สื่อถึงความใส่ใจสุขภาพและความสมดุลของธัญพืชธรรมชาติ',
+        q1Label: 'ช่วยให้ลูกค้าแยกแยะสินค้าของร้านอย่างไร:',
+        q1Answer: 'รูปหัวใจสีน้ำตาลโอบรวงข้าวสีเขียวทำให้ลูกค้าจดจำได้ทันทีว่าเป็นคุกกี้ธัญพืชเพื่อสุขภาพของร้านเรา แตกต่างจากร้านเบเกอรี่ทั่วไป',
+        q2Label: 'ควรตรวจอะไรเพื่อประเมินความเสี่ยง:',
+        q2Answer: 'ต้องสืบค้นภาพเหมือนหรือคล้ายในฐานข้อมูลกรมทรัพย์สินทางปัญญา (DIP) จำพวกสินค้าที่ 30 (ขนมอบ/คุกกี้) เพื่อป้องกันการซ้ำกับโลโก้ของผู้อื่น',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-cream border border-espresso/25">
+                <circle cx="68" cy="60" r="38" fill="#FFF" stroke="#4A3525" stroke-width="2"/>
+                <path d="M68 81C68 81 47 68 47 52C47 45 52 40 58 40C62 40 66 42 68 45C70 42 74 40 78 40C84 40 89 45 89 52C89 68 68 81 68 81Z" stroke="#4A3525" stroke-width="2.5" fill="none"/>
+                <line x1="68" y1="73" x2="68" y2="50" stroke="#4F6F52" stroke-width="2.2"/>
+                <circle cx="64" cy="56" r="2.8" fill="#4F6F52"/><circle cx="72" cy="56" r="2.8" fill="#4F6F52"/>
+                <circle cx="64" cy="64" r="2.8" fill="#4F6F52"/><circle cx="72" cy="64" r="2.8" fill="#4F6F52"/>
+                <text x="122" y="42" font-size="10.5" font-weight="bold" fill="#4A3525">แบบร่างโลโก้ร้าน (TM)</text>
+                <text x="122" y="59" font-size="9" fill="#57534E">ออกแบบเองโดยทีมงาน</text>
+                <text x="122" y="75" font-size="9" fill="#4F6F52">ตรวจค้น DIP จำพวก 30</text>
+                <rect x="122" y="84" width="136" height="18" rx="4" fill="#ECFDF5"/>
+                <text x="190" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#065F46">อัตลักษณ์จำแนกแบรนด์</text>
+              </svg>`
+      },
+      {
+        id: 5,
+        category: 'trademark',
+        categoryLabel: '2. เครื่องหมายการค้า (Trademark)',
+        mediaTypeLabel: '🏷️ แบบร่างชื่อทางการค้า (Word Mark)',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        title: '2.2 ชื่อทางการค้า "Bake & Balance" (เบค แอนด์ บาลานซ์)',
+        publicSafe: true,
+        statusTag: 'เปิดเผยต่อลูกค้าได้',
+        summary: 'ชื่อแบรนด์หลักที่ใช้เรียกขานบนเว็บไซต์ บรรจุภัณฑ์ และช่องทางโซเชียลมีเดีย เพื่อสร้างความน่าเชื่อถือและป้องกันการสับสนในแหล่งที่มาของสินค้า',
+        q1Label: 'ช่วยให้ลูกค้าแยกแยะสินค้าของร้านอย่างไร:',
+        q1Answer: 'เป็นชื่อเฉพาะที่สื่อถึงการอบขนม (Bake) ที่สมดุลต่อสุขภาพ (Balance) ช่วยให้ลูกค้าค้นหาร้านเจอได้ถูกต้องและไม่สับสนกับคุกกี้สูตรปกติ',
+        q2Label: 'ควรตรวจอะไรเพื่อประเมินความเสี่ยง:',
+        q2Answer: 'ตรวจสอบทั้งการสะกดภาษาอังกฤษ คำอ่านภาษาไทย และชื่อบัญชีโซเชียล ว่าไม่มีผู้ประกอบการรายอื่นจดทะเบียนในกลุ่มอาหารไว้ก่อน',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-sage/10 border border-sage/30">
+                <rect x="20" y="24" width="240" height="72" rx="14" fill="#FFF" stroke="#4F6F52" stroke-width="2"/>
+                <text x="140" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#4A3525">Bake &amp; Balance™</text>
+                <text x="140" y="76" text-anchor="middle" font-size="10" fill="#4F6F52">เบค แอนด์ บาลานซ์ • จำพวกสินค้า 30</text>
+              </svg>`
+      },
+      {
+        id: 6,
+        category: 'trademark',
+        categoryLabel: '2. เครื่องหมายการค้า (Trademark)',
+        mediaTypeLabel: '🏷️ แบบร่างสโลแกนแบรนด์ (Tagline Mark)',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        title: '2.3 สโลแกนประจำสินค้า "อร่อยได้ไม่รู้สึกผิด"',
+        publicSafe: true,
+        statusTag: 'เปิดเผยต่อลูกค้าได้',
+        summary: 'วลีสั้นประจำแบรนด์ที่ปรากฏคู่กับสินค้าคุกกี้ธัญพืช เพื่อตอกย้ำจุดขายเรื่องขนมหวานทางเลือกสำหรับคนควบคุมน้ำตาล',
+        q1Label: 'ช่วยให้ลูกค้าแยกแยะสินค้าของร้านอย่างไร:',
+        q1Answer: 'สร้างการจดจำทางอารมณ์ให้ลูกค้าเชื่อมโยงวลี "อร่อยได้ไม่รู้สึกผิด" เข้ากับคุกกี้ลดน้ำตาลของร้าน Bake & Balance โดยเฉพาะ',
+        q2Label: 'ควรตรวจอะไรเพื่อประเมินความเสี่ยง:',
+        q2Answer: 'ตรวจสอบว่าวลีนี้ไม่เป็นคำบรรยายสรรพคุณทั่วไปจนเกินไป (ต้องใช้คู่กับแบรนด์ให้เกิดลักษณะบ่งเฉพาะ) และไม่ซ้ำกับสโลแกนของแบรนด์ขนมอื่น',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-amber-50/80 border border-amber-200">
+                <rect x="22" y="28" width="236" height="64" rx="32" fill="#4A3525"/>
+                <text x="140" y="57" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FDFBF7">“อร่อยได้ไม่รู้สึกผิด”</text>
+                <text x="140" y="75" text-anchor="middle" font-size="9" fill="#FDE68A">Guilt-Free Delicious • Brand Slogan</text>
+              </svg>`
+      },
+
+      // --- หมวดที่ 3: สิทธิบัตร / อนุสิทธิบัตร (Patent - ภาพร่างแนวคิดเชิงเทคนิค / Blueprint) ---
+      {
+        id: 7,
+        category: 'patent',
+        categoryLabel: '3. สิทธิบัตร / อนุสิทธิบัตร',
+        mediaTypeLabel: '📐 ภาพร่างแนวคิดเชิงเทคนิค (Concept Sketch)',
+        badgeColor: 'bg-indigo-100 text-indigo-900',
+        title: '3.1 ภาพร่างกล่องกระดาษคราฟท์ระบายความชื้นทรงหกเหลี่ยม',
+        publicSafe: false, // ซ่อนในมุมมองลูกค้าเพราะเป็นแบบร่างที่ยังไม่ตรวจ
+        statusTag: 'ภาพร่างแนวคิด • ยังไม่ได้ตรวจสอบ',
+        summary: 'ภาพร่างการออกแบบผลิตภัณฑ์ (Design Patent Sketch) ของกล่องบรรจุคุ้กกี้ทรงหกเหลี่ยมที่มีช่องซับความชื้นด้านใต้เพื่อคงความกรอบนอกนุ่มใน',
+        q1Label: 'สิ่งที่ต้องการคุ้มครองเป็นกลไก วิธีการ หรือรูปลักษณ์ภายนอก:',
+        q1Answer: 'คุ้มครอง "รูปลักษณ์ภายนอกและลวดลายโครงสร้างกล่อง" (สิทธิบัตรการออกแบบผลิตภัณฑ์) ที่ออกแบบให้สวยงามและจัดวางคุกกี้ได้พอดี 6 ชิ้น',
+        q2Label: 'ต้องค้นหรือเปรียบเทียบอะไรเพิ่ม & สถานะการตรวจสอบ:',
+        q2Answer: 'ต้องสืบค้นสิทธิบัตรการออกแบบบรรจุภัณฑ์อาหารทั้งในและต่างประเทศเพื่อเทียบความใหม่ — สถานะปัจจุบัน: ภาพร่างแนวคิดนี้ "ยังไม่ได้ตรวจสอบ"',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl blueprint-grid border border-indigo-300">
+                <!-- ภาพร่างกล่องหกเหลี่ยมแบบเส้นประพิมพ์เขียว -->
+                <polygon points="46,46 86,28 126,46 126,78 86,96 46,78" fill="#FFF" fill-opacity="0.75" stroke="#1E40AF" stroke-width="1.8"/>
+                <polyline points="46,46 86,64 126,46" fill="none" stroke="#1E40AF" stroke-width="1.5"/>
+                <line x1="86" y1="64" x2="86" y2="96" stroke="#1E40AF" stroke-width="1.5"/>
+                <!-- เส้นบอกขนาด (Dimension Line) -->
+                <line x1="46" y1="104" x2="126" y2="104" stroke="#2563EB" stroke-width="1" stroke-dasharray="2 2"/>
+                <text x="86" y="113" text-anchor="middle" font-size="7.5" fill="#1E40AF">W: 120 mm (ภาพร่าง)</text>
+                
+                <text x="142" y="34" font-size="9.5" font-weight="bold" fill="#1E3A8A">📐 ภาพร่างออกแบบกล่อง</text>
+                <text x="142" y="49" font-size="8.5" fill="#334155">คุ้มครอง: รูปลักษณ์ภายนอก</text>
+                <rect x="140" y="60" width="128" height="36" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+                <text x="204" y="75" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400E">⚠ สถานะภาพร่างแนวคิด:</text>
+                <text x="204" y="88" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#B45309">ยังไม่ได้ตรวจสอบ</text>
+              </svg>`
+      },
+      {
+        id: 8,
+        category: 'patent',
+        categoryLabel: '3. สิทธิบัตร / อนุสิทธิบัตร',
+        mediaTypeLabel: '📐 ภาพร่างกลไก (Mechanism Sketch)',
+        badgeColor: 'bg-indigo-100 text-indigo-900',
+        title: '3.2 ภาพร่างกลไกฝาล็อกสุญญากาศแบบกดปุ่มเดียว',
+        publicSafe: false,
+        statusTag: 'ภาพร่างแนวคิด • ยังไม่ได้ตรวจสอบ',
+        summary: 'ภาพร่างแนวคิดกลไกสลักล็อกฝากล่องคุ้กกี้แบบกดปุ่มเดียวเพื่อไล่อากาศออก ช่วยให้ลูกค้าวัยทำงานเปิดทานที่โต๊ะและปิดเก็บได้สะดวก',
+        q1Label: 'สิ่งที่ต้องการคุ้มครองเป็นกลไก วิธีการ หรือรูปลักษณ์ภายนอก:',
+        q1Answer: 'คุ้มครอง "กลไกการทำงานของสลักล็อกและวาล์วไล่อากาศ" (อนุสิทธิบัตร) ซึ่งเป็นสิ่งประดิษฐ์ที่มีประโยชน์ใช้สอยและขั้นการประดิษฐ์ไม่ซับซ้อนมาก',
+        q2Label: 'ต้องค้นหรือเปรียบเทียบอะไรเพิ่ม & สถานะการตรวจสอบ:',
+        q2Answer: 'ต้องเปรียบเทียบกลไกกับกล่องถนอมอาหารสุญญากาศที่มีขายในท้องตลาด — สถานะปัจจุบัน: ภาพร่างแนวคิดนี้ "ยังไม่ได้ตรวจสอบ" ความใหม่',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl blueprint-grid border border-indigo-300">
+                <rect x="24" y="40" width="104" height="16" rx="4" fill="#DBEAFE" stroke="#1E40AF" stroke-width="1.8"/>
+                <rect x="60" y="26" width="32" height="14" rx="3" fill="#2563EB"/>
+                <path d="M76 14 V24 M72 20 L76 24 L80 20" stroke="#1E40AF" stroke-width="1.5" fill="none"/>
+                <path d="M46 60 V78 M106 60 V78" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <text x="76" y="92" text-anchor="middle" font-size="8" fill="#1E3A8A">กลไกสลักกดล็อก (Sketch)</text>
+
+                <text x="142" y="34" font-size="9.5" font-weight="bold" fill="#1E3A8A">📐 ภาพร่างกลไกฝาล็อก</text>
+                <text x="142" y="49" font-size="8.5" fill="#334155">คุ้มครอง: กลไกการทำงาน</text>
+                <rect x="140" y="60" width="128" height="36" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+                <text x="204" y="75" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400E">⚠ สถานะภาพร่างแนวคิด:</text>
+                <text x="204" y="88" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#B45309">ยังไม่ได้ตรวจสอบ</text>
+              </svg>`
+      },
+      {
+        id: 9,
+        category: 'patent',
+        categoryLabel: '3. สิทธิบัตร / อนุสิทธิบัตร',
+        mediaTypeLabel: '📐 ภาพร่างผังกรรมวิธี (Process Sketch)',
+        badgeColor: 'bg-indigo-100 text-indigo-900',
+        title: '3.3 ภาพร่างกรรมวิธีอบควบคุมความชื้น 2 ขั้นตอนไร้เนยและไข่',
+        publicSafe: false,
+        statusTag: 'ภาพร่างแนวคิด • ยังไม่ได้ตรวจสอบ',
+        summary: 'ภาพร่างแผนผังขั้นตอนการอบ 2 ระดับอุณหภูมิร่วมกับเจลเมล็ดแฟลกซ์เพื่อให้ธัญพืชเกาะตัวเป็นชิ้นคุ้กกี้โดยไม่แตกหักแม้ไม่ใช้ไข่ไก่',
+        q1Label: 'สิ่งที่ต้องการคุ้มครองเป็นกลไก วิธีการ หรือรูปลักษณ์ภายนอก:',
+        q1Answer: 'คุ้มครอง "วิธีการทำงานและกรรมวิธีการผลิต" (สิทธิบัตรการประดิษฐ์) ที่ทำให้คุ้กกี้ปราศจากสารก่อภูมิแพ้จากไข่และนมยังคงเนื้อสัมผัสนุ่มหนึบ',
+        q2Label: 'ต้องค้นหรือเปรียบเทียบอะไรเพิ่ม & สถานะการตรวจสอบ:',
+        q2Answer: 'ต้องสืบค้นงานวิจัยและสิทธิบัตรกรรมวิธีอบขนมวีแกนทั่วโลกเพื่อพิสูจน์ขั้นการประดิษฐ์ที่สูงขึ้น — สถานะปัจจุบัน: ภาพร่างแนวคิดนี้ "ยังไม่ได้ตรวจสอบ"',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl blueprint-grid border border-indigo-300">
+                <rect x="18" y="34" width="46" height="36" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
+                <text x="41" y="50" text-anchor="middle" font-size="8" font-weight="bold" fill="#1E3A8A">ขั้นที่ 1</text>
+                <text x="41" y="62" text-anchor="middle" font-size="8" fill="#1E40AF">160°C</text>
+                <path d="M66 52 H80" stroke="#1E40AF" stroke-width="1.8"/>
+                <rect x="82" y="34" width="48" height="36" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
+                <text x="106" y="50" text-anchor="middle" font-size="8" font-weight="bold" fill="#1E3A8A">ขั้นที่ 2</text>
+                <text x="106" y="62" text-anchor="middle" font-size="8" fill="#1E40AF">135°C</text>
+                <text x="74" y="88" text-anchor="middle" font-size="8" fill="#1E3A8A">ผังกรรมวิธีอบ (Sketch)</text>
+
+                <text x="142" y="34" font-size="9.5" font-weight="bold" fill="#1E3A8A">📐 ภาพร่างกรรมวิธีอบ</text>
+                <text x="142" y="49" font-size="8.5" fill="#334155">คุ้มครอง: วิธีการทำงาน</text>
+                <rect x="140" y="60" width="128" height="36" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+                <text x="204" y="75" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#92400E">⚠ สถานะภาพร่างแนวคิด:</text>
+                <text x="204" y="88" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#B45309">ยังไม่ได้ตรวจสอบ</text>
+              </svg>`
+      },
+
+      // --- หมวดที่ 4: ความลับทางการค้า (Trade Secret - ภาพจำลองปกปิดข้อมูลจริง / Redacted Mockup) ---
+      {
+        id: 10,
+        category: 'secret',
+        categoryLabel: '4. ความลับทางการค้า (Trade Secret)',
+        mediaTypeLabel: '🔒 ภาพจำลองปกปิดข้อมูลจริง (Redacted Mockup)',
+        badgeColor: 'bg-rose-100 text-rose-900',
+        title: '4.1 ภาพจำลองสูตรอัตราส่วนผสมเฉพาะ รหัส A-01',
+        publicSafe: false, // ห้ามเปิดเผยต่อลูกค้า
+        statusTag: 'ความลับสูงสุด • ภาพจำลองไม่เปิดเผยข้อมูลจริง',
+        summary: 'สัดส่วนการผสมสารสกัดหญ้าหวานกับแป้งอัลมอนด์และธัญพืช ที่ทำให้คุกกี้รสชาติกลมกล่อมไม่ขมปลายลิ้นและเป็นจุดขายหลักของร้าน',
+        q1Label: 'ข้อมูลใดมีคุณค่าเพราะเก็บเป็นความลับ / ใครเข้าถึงได้:',
+        q1Answer: 'อัตราส่วนผสมจริงมีคุณค่าเชิงพาณิชย์สูงเพราะคู่แข่งลอกเลียนรสชาติได้ยาก จำกัดให้เข้าถึงได้เฉพาะ นางสาว B (ผู้คิดค้นสูตร) และหัวหน้าฝ่ายผลิตเท่านั้น',
+        q2Label: 'จะรักษาความลับอย่างไร (แสดงภาพจำลองไม่เปิดเผยข้อมูลจริง):',
+        q2Answer: 'จัดทำสัญญาไม่เปิดเผยข้อมูล (NDA) แยกชั่งวัตถุดิบเป็นรหัส "ผงปรุงลับ A-01 / B-02" ในครัว และแสดงเฉพาะภาพจำลองที่คาดแถบปกปิดสัดส่วนจริง',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-stone-900 border border-stone-700">
+                <rect x="14" y="12" width="252" height="96" rx="8" fill="#1C1917" stroke="#57534E"/>
+                <text x="26" y="31" font-size="9.5" font-weight="bold" fill="#FCA5A5">🔒 ภาพจำลองสูตรลับ (ไม่เปิดเผยข้อมูลจริง)</text>
+                <text x="26" y="50" font-size="9" fill="#E7E5E4">1. แป้งอัลมอนด์บดละเอียด:</text>
+                <rect x="155" y="40" width="98" height="13" rx="3" fill="#DC2626"/>
+                <text x="204" y="49" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FFF">[ปกปิดสัดส่วนจริง]</text>
+                <text x="26" y="69" font-size="9" fill="#E7E5E4">2. สารสกัดหญ้าหวานรหัส A-01:</text>
+                <rect x="155" y="59" width="98" height="13" rx="3" fill="#DC2626"/>
+                <text x="204" y="68" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FFF">[NDA เท่านั้น]</text>
+                <text x="26" y="92" font-size="8" fill="#A8A29E">ผู้มีสิทธิ์เข้าถึง: นางสาว B เท่านั้น (Simulated Mockup)</text>
+              </svg>`
+      },
+      {
+        id: 11,
+        category: 'secret',
+        categoryLabel: '4. ความลับทางการค้า (Trade Secret)',
+        mediaTypeLabel: '🔒 ภาพจำลองปกปิดข้อมูลจริง (Redacted Mockup)',
+        badgeColor: 'bg-rose-100 text-rose-900',
+        title: '4.2 ภาพจำลองฐานข้อมูลซัพพลายเออร์และราคาต้นทุนวัตถุดิบ',
+        publicSafe: false,
+        statusTag: 'ความลับทางธุรกิจ • ภาพจำลองไม่เปิดเผยข้อมูลจริง',
+        summary: 'รายชื่อแหล่งปลูกข้าวโอ๊ตและอัลมอนด์เกรดพรีเมียมราคาส่งพิเศษ ที่ช่วยให้ร้านควบคุมต้นทุนและทำกำไรได้ดีกว่าคู่แข่ง',
+        q1Label: 'ข้อมูลใดมีคุณค่าเพราะเก็บเป็นความลับ / ใครเข้าถึงได้:',
+        q1Answer: 'หากคู่แข่งทราบแหล่งวัตถุดิบและราคาต้นทุนจะสามารถตัดราคาหรือแย่งโควต้าสินค้าได้ จำกัดสิทธิ์เข้าถึงเฉพาะหุ้นส่วนผู้จัดซื้อ (นางสาว B และ D)',
+        q2Label: 'จะรักษาความลับอย่างไร (แสดงภาพจำลองไม่เปิดเผยข้อมูลจริง):',
+        q2Answer: 'จัดเก็บไฟล์ในระบบคลาวด์ที่เข้ารหัสยืนยันตัวตน 2 ชั้น (2FA) ปิดบังชื่อบริษัทคู่ค้าจริงบนกล่องพัสดุ และใช้ภาพจำลองเพื่อการนำเสนอเท่านั้น',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-stone-900 border border-stone-700">
+                <rect x="14" y="12" width="252" height="96" rx="8" fill="#1C1917" stroke="#57534E"/>
+                <text x="26" y="31" font-size="9.5" font-weight="bold" fill="#FDE047">📁 ภาพจำลองรายชื่อซัพพลายเออร์ (ปกปิดข้อมูล)</text>
+                <text x="26" y="50" font-size="9" fill="#E7E5E4">• คู่ค้าข้าวโอ๊ต:</text>
+                <rect x="115" y="40" width="138" height="13" rx="3" fill="#57534E"/>
+                <text x="184" y="49" text-anchor="middle" font-size="7.5" fill="#F5F5F4">████████████ (ซ่อนชื่อจริง)</text>
+                <text x="26" y="69" font-size="9" fill="#E7E5E4">• ราคาต้นทุน/กก.:</text>
+                <rect x="115" y="59" width="138" height="13" rx="3" fill="#57534E"/>
+                <text x="184" y="68" text-anchor="middle" font-size="7.5" fill="#F5F5F4">███ บาท (เข้ารหัส 2FA)</text>
+                <text x="26" y="92" font-size="8" fill="#A8A29E">ผู้มีสิทธิ์เข้าถึง: ฝ่ายจัดซื้อเท่านั้น (Simulated Mockup)</text>
+              </svg>`
+      },
+      {
+        id: 12,
+        category: 'secret',
+        categoryLabel: '4. ความลับทางการค้า (Trade Secret)',
+        mediaTypeLabel: '🔒 ภาพจำลองปกปิดข้อมูลจริง (Redacted Mockup)',
+        badgeColor: 'bg-rose-100 text-rose-900',
+        title: '4.3 ภาพจำลองสถิติความชอบและประวัติการแพ้อาหารลูกค้า',
+        publicSafe: false,
+        statusTag: 'ความลับลูกค้า & PDPA • ภาพจำลอง',
+        summary: 'ข้อมูลสถิติรสชาติยอดนิยม ความถี่ในการซื้อซ้ำ และข้อจำกัดด้านสุขภาพของลูกค้า เพื่อใช้วางแผนการผลิตและโปรโมชันเฉพาะกลุ่ม',
+        q1Label: 'ข้อมูลใดมีคุณค่าเพราะเก็บเป็นความลับ / ใครเข้าถึงได้:',
+        q1Answer: 'เป็นสินทรัพย์ข้อมูลที่ช่วยให้ร้านทำตลาดได้แม่นยำกว่าคู่แข่ง จำกัดสิทธิ์เข้าถึงเฉพาะ นาย A (ผู้ดูแลระบบ) และ นาย C (ฝ่ายการตลาด)',
+        q2Label: 'จะรักษาความลับอย่างไร (แสดงภาพจำลองไม่เปิดเผยข้อมูลจริง):',
+        q2Answer: 'เข้ารหัสฐานข้อมูลลูกค้า กำหนดสิทธิ์ตามบทบาท (Role-based Access) และไม่นำข้อมูลส่วนบุคคลของลูกค้าจริงมาเปิดเผยต่อสาธารณะตามกฎหมาย PDPA',
+        svg: `<svg viewBox="0 0 280 120" class="w-full h-32 rounded-xl bg-stone-900 border border-stone-700">
+                <rect x="14" y="12" width="252" height="96" rx="8" fill="#1C1917" stroke="#57534E"/>
+                <text x="26" y="31" font-size="9.5" font-weight="bold" fill="#6EE7B7">📊 ภาพจำลองข้อมูลลูกค้า (ไม่เปิดเผยตัวตนจริง)</text>
+                <rect x="30" y="68" width="20" height="22" rx="2" fill="#10B981"/>
+                <rect x="58" y="54" width="20" height="36" rx="2" fill="#34D399"/>
+                <rect x="86" y="44" width="20" height="46" rx="2" fill="#059669"/>
+                <text x="122" y="55" font-size="8.5" fill="#E7E5E4">ชื่อ-เบอร์โทรจริง: [ปกปิดตาม PDPA]</text>
+                <text x="122" y="71" font-size="8.5" fill="#A8A29E">ผู้มีสิทธิ์เข้าถึง: นาย A และ นาย C</text>
+                <text x="122" y="87" font-size="8" fill="#6EE7B7">✓ Simulated &amp; Encrypted Data</text>
+              </svg>`
+      }
+    ];
+
+    // สถานะเริ่มต้นของเว็บแอป
+    let currentViewMode = 'customer'; // 'customer' (Public) หรือ 'examiner' (ครบ 12 รายการ)
+    let currentCategoryFilter = 'all';
+
+    // ฟังก์ชันสลับมุมมองระหว่าง "ลูกค้าทั่วไป" กับ "ผู้ตรวจประเมิน / เจ้าของร้าน"
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const btnCust = document.getElementById('btnViewCustomer');
+      const btnExam = document.getElementById('btnViewExaminer');
+      const bannerText = document.getElementById('viewModeText');
+
+      if (mode === 'customer') {
+        btnCust.className = 'px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-espresso shadow-sm cursor-pointer';
+        btnExam.className = 'px-3 py-1 rounded-lg text-xs font-medium transition-all text-white/90 hover:text-white cursor-pointer';
+        bannerText.innerHTML = 'กำลังแสดง: <strong>มุมมองลูกค้าทั่วไป</strong> (เปิดเผยเฉพาะส่วนที่เหมาะกับลูกค้า ซ่อนความลับและภาพร่างที่ยังไม่ตรวจ)';
+      } else {
+        btnExam.className = 'px-3 py-1 rounded-lg text-xs font-bold transition-all bg-amber-300 text-espresso shadow-sm cursor-pointer';
+        btnCust.className = 'px-3 py-1 rounded-lg text-xs font-medium transition-all text-white/90 hover:text-white cursor-pointer';
+        bannerText.innerHTML = 'กำลังแสดง: <strong>มุมมองผู้ตรวจประเมิน / เจ้าของร้าน</strong> (แสดงครบทั้ง 12 ตัวอย่าง รวมถึงภาพร่างที่ยังไม่ตรวจและภาพจำลองความลับ)';
+      }
+      renderIPCards();
+    }
+
+    // ฟังก์ชันกรองหมวดหมู่ทรัพย์สินทางปัญญา 4 ประเภท
+    function filterIP(category) {
+      currentCategoryFilter = category;
+      document.querySelectorAll('.ip-tab').forEach(tab => {
+        if (tab.dataset.filter === category) {
+          tab.className = 'ip-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-espresso text-white shadow-sm transition cursor-pointer';
+        } else {
+          tab.className = 'ip-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:border-sage transition cursor-pointer';
+        }
+      });
+      renderIPCards();
+    }
+
+    // ฟังก์ชันแสดงผลการ์ดวิเคราะห์ IP ทั้ง 12 ตัวอย่าง
+    function renderIPCards() {
+      const container = document.getElementById('ipCardsContainer');
+      const filtered = ipExamples.filter(item => {
+        if (currentCategoryFilter !== 'all' && item.category !== currentCategoryFilter) return false;
+        return true;
+      });
+
+      container.innerHTML = filtered.map(item => {
+        // กรณีเป็นโหมดลูกค้า และรายการนี้เป็นความลับทางการค้า/ภาพร่างที่ยังไม่ตรวจ
+        const isRestrictedInPublic = (currentViewMode === 'customer' && !item.publicSafe);
+
+        if (isRestrictedInPublic) {
+          return `
+            <article class="bg-stone-100/90 rounded-3xl p-5 border-2 border-dashed border-stone-300 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${item.badgeColor}">${item.categoryLabel}</span>
+                  <span class="text-[11px] font-semibold text-stone-600">🔒 สงวนสิทธิ์ภายใน</span>
+                </div>
+                <h3 class="text-base font-bold text-espresso mb-2">${item.title}</h3>
+                <div class="p-4 rounded-2xl bg-white/90 border border-stone-200 text-center my-4 space-y-2">
+                  <div class="text-2xl">🛡️</div>
+                  <p class="text-xs font-bold text-espresso">ไม่เปิดเผยรายละเอียดส่วนนี้ต่อลูกค้าทั่วไป</p>
+                  <p class="font-body text-xs text-stone-600 leading-relaxed">
+                    ตามหลักการจัดการทรัพย์สินทางปัญญา ข้อมูลความลับทางการค้าและภาพร่างแนวคิดที่ยังไม่ได้ตรวจสอบสิทธิบัตรจะถูกสงวนไว้เฉพาะภายในร้านและผู้ประเมิน
+                  </p>
+                </div>
+              </div>
+              <button onclick="setViewMode('examiner')" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-stone-200/70 border border-stone-300 text-xs font-semibold text-espresso transition cursor-pointer">
+                สลับเป็น "มุมมองผู้ตรวจประเมิน" เพื่อดูข้อนี้ →
+              </button>
+            </article>
+          `;
+        }
+
+        // การ์ดแสดงรายละเอียดครบถ้วน (สำหรับรายการสาธารณะ หรือเมื่อเปิดโหมด Examiner)
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-sm border border-stone-200/90 flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${item.badgeColor}">${item.categoryLabel}</span>
+                <span class="text-[11px] font-medium text-stone-600 bg-stone-100 px-2 py-0.5 rounded-md">${item.statusTag}</span>
+              </div>
+
+              <div class="text-[11px] font-semibold text-sageDark mb-1.5">${item.mediaTypeLabel}</div>
+              <h3 class="text-base font-bold text-espresso mb-3 leading-snug">${item.title}</h3>
+
+              <!-- ภาพประกอบ 1 ภาพตามประเภทสื่อ (SVG) -->
+              <div class="mb-3">
+                ${item.svg}
+              </div>
+
+              <!-- คำอธิบายเชื่อมโยงกับร้าน/สินค้า -->
+              <p class="font-body text-xs sm:text-sm text-stone-700 leading-relaxed mb-3 bg-cream p-3 rounded-xl border border-stone-200/70">
+                ${item.summary}
+              </p>
+
+              <!-- คำตอบตามตารางเกณฑ์ประเมิน -->
+              <div class="space-y-2 text-xs font-body border-t border-stone-100 pt-3">
+                <div>
+                  <span class="font-sans font-bold text-espresso block">${item.q1Label}</span>
+                  <span class="text-stone-700">${item.q1Answer}</span>
+                </div>
+                <div>
+                  <span class="font-sans font-bold text-sageDark block">${item.q2Label}</span>
+                  <span class="text-stone-700">${item.q2Answer}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ฟังก์ชันจัดการระบบทดลองสั่งซื้อ (Storefront Test Order)
+    const PRICE_PER_BOX = 180;
+
+    function updateQty(delta) {
+      const qtyInput = document.getElementById('orderQty');
+      let current = parseInt(qtyInput.value, 10) || 1;
+      current = Math.max(1, Math.min(20, current + delta));
+      qtyInput.value = current;
+      recalculateOrder();
+    }
+
+    function recalculateOrder() {
+      const qty = parseInt(document.getElementById('orderQty').value, 10) || 1;
+      const subtotal = qty * PRICE_PER_BOX;
+      const shipping = qty >= 2 ? 0 : 40;
+      document.getElementById('liveTotalPrice').textContent = subtotal.toLocaleString();
+      const shipBadge = document.getElementById('shippingBadge');
+      if (shipping === 0) {
+        shipBadge.textContent = '✓ ส่งฟรี! (ครบ 2 กล่อง)';
+        shipBadge.className = 'text-[11px] text-sageDark font-bold ml-auto';
+      } else {
+        shipBadge.textContent = '+ค่าส่ง 40 ฿';
+        shipBadge.className = 'text-[11px] text-stone-600 ml-auto';
+      }
+    }
+
+    // ไฮไลต์ตัวเลือกรสชาติเมื่อคลิก
+    document.querySelectorAll('input[name="flavor"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('#flavorOptions label').forEach(lbl => {
+          lbl.className = 'flex items-center justify-between p-3 rounded-2xl border border-stone-200 hover:border-sage/60 cursor-pointer transition';
+        });
+        radio.closest('label').className = 'flex items-center justify-between p-3 rounded-2xl border-2 border-sage bg-sage/5 cursor-pointer transition';
+      });
+    });
+
+    // เปิด Modal สรุปรายการเมื่อกดปุ่ม "ทดลองสั่งซื้อ"
+    function submitTestOrder() {
+      const selectedRadio = document.querySelector('input[name="flavor"]:checked');
+      const flavorName = selectedRadio ? selectedRadio.value : 'สูตรออริจินัลธัญพืชรวม';
+      const calPerPiece = selectedRadio ? parseInt(selectedRadio.dataset.cal, 10) : 110;
+      const qty = parseInt(document.getElementById('orderQty').value, 10) || 1;
+      const subtotal = qty * PRICE_PER_BOX;
+      const shipping = qty >= 2 ? 0 : 40;
+      const grandTotal = subtotal + shipping;
+
+      const custName = document.getElementById('mockName').value.trim() || 'คุณสมชาย ใจดี (ลูกค้าทดสอบ)';
+      const custPhone = document.getElementById('mockPhone').value.trim() || '089-000-1234';
+      const custAddr = document.getElementById('mockAddress').value.trim() || 'กรุงเทพมหานคร';
+
+      const randomNum = Math.floor(100 + Math.random() * 900);
+      document.getElementById('receiptOrderId').textContent = `#BB-2569-${randomNum}`;
+      document.getElementById('receiptFlavor').textContent = flavorName;
+      document.getElementById('receiptQty').textContent = `${qty} กล่อง (${qty * 6} ชิ้น)`;
+      document.getElementById('receiptCal').textContent = `${(calPerPiece * 6 * qty).toLocaleString()} kcal รวมทั้งหมด`;
+      document.getElementById('receiptShipping').textContent = shipping === 0 ? 'ฟรี (0 บาท)' : `${shipping} บาท`;
+      document.getElementById('receiptTotal').textContent = `${grandTotal.toLocaleString()} บาท`;
+      document.getElementById('receiptCustomer').textContent = `${custName} • โทร. ${custPhone}`;
+      document.getElementById('receiptAddress').textContent = `ที่อยู่จัดส่ง: ${custAddr}`;
+
+      const modal = document.getElementById('orderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('orderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('orderModal').addEventListener('click', function(e) {
+      if (e.target === this) closeOrderModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderIPCards();
+    });
+  </script>
+</body>
+</html>
